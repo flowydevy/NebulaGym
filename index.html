@@ -1,0 +1,1311 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="theme-color" content="#07060a" />
+  <title>Nebula Forge — Premium Performance Club</title>
+  <meta name="description" content="Nebula Forge is a fictional premium gym brand — tech-inspired, sleek, futuristic, and confident." />
+  <style>
+    /* -----------------------------
+       Premium Dark Theme Variables
+    ------------------------------ */
+    :root{
+      --bg0:#05040a;
+      --bg1:#080713;
+      --panel: rgba(255,255,255,.03);
+      --panel2: rgba(255,255,255,.06);
+      --stroke: rgba(255,255,255,.10);
+      --stroke2: rgba(255, 255, 255, 0.18);
+
+      --text:#f5f4ff;
+      --muted: rgba(245,244,255,.72);
+      --muted2: rgba(245,244,255,.52);
+
+      --purple:#b68cff;
+      --purple2:#7b3cff;
+      --white:#ffffff;
+
+      --glowP: rgba(182,140,255,.55);
+      --glowW: rgba(255,255,255,.38);
+
+      --shadow0: 0 24px 90px rgba(0,0,0,.6);
+      --shadow1: 0 18px 60px rgba(0,0,0,.55);
+      --shadow2: 0 10px 30px rgba(0,0,0,.5);
+
+      --r12: 12px;
+      --r16: 16px;
+      --r20: 20px;
+
+      --ease: cubic-bezier(.2,.8,.2,1);
+      --ease2: cubic-bezier(.16,1,.3,1);
+
+      --max: 1200px;
+    }
+
+    /* -----------------------------
+       Base / Reset
+    ------------------------------ */
+    *{ box-sizing:border-box; }
+    html, body{ height:100%; }
+    body{
+      margin:0;
+      color:var(--text);
+      background:
+        radial-gradient(1200px 700px at 15% 15%, rgba(123,60,255,.18), transparent 55%),
+        radial-gradient(900px 600px at 80% 20%, rgba(182,140,255,.12), transparent 55%),
+        radial-gradient(700px 500px at 55% 85%, rgba(255,255,255,.05), transparent 60%),
+        linear-gradient(180deg, var(--bg0), var(--bg1));
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      letter-spacing: -0.01em;
+      overflow-x:hidden;
+    }
+
+    a{ color:inherit; text-decoration:none; }
+    button{ font:inherit; }
+    img{ max-width:100%; display:block; }
+    ::selection{ background: rgba(182,140,255,.35); }
+
+    /* Smooth scroll (with respect to reduced motion) */
+    html{ scroll-behavior: smooth; }
+
+    @media (prefers-reduced-motion: reduce){
+      html{ scroll-behavior: auto; }
+      *{ animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* -----------------------------
+       Utilities
+    ------------------------------ */
+    .wrap{
+      width: min(var(--max), calc(100% - 40px));
+      margin-inline:auto;
+    }
+
+    .grid{
+      display:grid;
+      gap: 22px;
+    }
+
+    .pill{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding: 10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.06) inset, 0 12px 44px rgba(0,0,0,.35);
+      color: rgba(245,244,255,.85);
+      font-weight: 600;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .dot{
+      width:8px; height:8px; border-radius:50%;
+      background: linear-gradient(180deg, var(--white), var(--purple));
+      box-shadow: 0 0 18px rgba(182,140,255,.7);
+      flex: 0 0 auto;
+    }
+
+    .h1{
+      font-size: clamp(38px, 5.2vw, 74px);
+      line-height: 1.02;
+      margin: 16px 0 10px;
+      letter-spacing: -0.04em;
+      font-weight: 820;
+      text-shadow:
+        0 0 28px rgba(182,140,255,.15),
+        0 0 10px rgba(255,255,255,.08);
+    }
+
+    .h2{
+      font-size: clamp(26px, 3.2vw, 44px);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 780;
+      margin: 0 0 12px;
+      text-shadow:
+        0 0 22px rgba(182,140,255,.12),
+        0 0 10px rgba(255,255,255,.06);
+    }
+
+    .p{
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    .sub{
+      color: var(--muted);
+      font-size: 17px;
+      line-height: 1.6;
+      max-width: 62ch;
+    }
+
+    .glowLine{
+      height:1px;
+      background: linear-gradient(90deg, transparent, rgba(182,140,255,.45), rgba(255,255,255,.16), transparent);
+      opacity:.7;
+      filter: drop-shadow(0 0 10px rgba(182,140,255,.25));
+    }
+
+    /* Animated gradient highlight for text */
+    .highlight{
+      position:relative;
+      display:inline-block;
+      padding: 0 .08em;
+      background: linear-gradient(90deg, rgba(182,140,255,.18), rgba(255,255,255,.06), rgba(182,140,255,.18));
+      background-size: 220% 100%;
+      border-radius: 10px;
+      box-shadow: 0 0 0 1px rgba(182,140,255,.10) inset;
+      animation: sheen 5.8s var(--ease2) infinite;
+    }
+    @keyframes sheen{
+      0%{ background-position: 0% 50%; }
+      50%{ background-position: 100% 50%; }
+      100%{ background-position: 0% 50%; }
+    }
+
+    /* -----------------------------
+       Nav
+    ------------------------------ */
+    .nav{
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(180deg, rgba(5,4,10,.78), rgba(5,4,10,.35));
+      border-bottom: 1px solid rgba(255,255,255,.08);
+    }
+    .navInner{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding: 14px 0;
+      gap: 14px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap: 12px;
+      min-width: 210px;
+    }
+    .logo{
+      width: 38px; height: 38px;
+      border-radius: 12px;
+      background:
+        radial-gradient(12px 12px at 30% 35%, rgba(255,255,255,.85), transparent 55%),
+        radial-gradient(18px 18px at 65% 55%, rgba(182,140,255,.9), transparent 60%),
+        linear-gradient(180deg, rgba(182,140,255,.26), rgba(255,255,255,.06));
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.12) inset,
+        0 18px 55px rgba(123,60,255,.25),
+        0 10px 30px rgba(0,0,0,.6);
+    }
+    .brandName{
+      display:flex;
+      flex-direction:column;
+      line-height: 1.05;
+    }
+    .brandName strong{
+      font-weight: 860;
+      letter-spacing: -0.03em;
+    }
+    .brandName span{
+      color: var(--muted2);
+      font-size: 12px;
+      letter-spacing: .10em;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+
+    .navLinks{
+      display:flex;
+      align-items:center;
+      gap: 18px;
+    }
+    .navLinks a{
+      color: rgba(245,244,255,.78);
+      font-weight: 650;
+      font-size: 14px;
+      letter-spacing: .01em;
+      padding: 10px 10px;
+      border-radius: 10px;
+      transition: transform .35s var(--ease), background .35s var(--ease), color .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .navLinks a:hover{
+      color: rgba(255,255,255,.92);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.14) inset, 0 14px 44px rgba(0,0,0,.35);
+      transform: translateY(-1px);
+    }
+
+    .navCtas{
+      display:flex;
+      align-items:center;
+      gap: 10px;
+      min-width: 210px;
+      justify-content:flex-end;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.04);
+      color: rgba(255,255,255,.92);
+      font-weight: 720;
+      letter-spacing: .01em;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease), border-color .35s var(--ease);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.10) inset;
+      cursor:pointer;
+      user-select:none;
+      white-space:nowrap;
+    }
+    .btn:hover{
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 0 1px rgba(182,140,255,.20) inset,
+        0 0 24px rgba(182,140,255,.18),
+        0 16px 60px rgba(0,0,0,.55);
+      border-color: rgba(182,140,255,.20);
+      background: rgba(255,255,255,.06);
+    }
+    .btnPrimary{
+      background: linear-gradient(180deg, rgba(182,140,255,.18), rgba(123,60,255,.14));
+      border-color: rgba(182,140,255,.24);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.06) inset,
+        0 0 34px rgba(182,140,255,.22),
+        0 14px 52px rgba(0,0,0,.55);
+    }
+    .btnPrimary:hover{
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.08) inset,
+        0 0 44px rgba(182,140,255,.32),
+        0 18px 70px rgba(0,0,0,.62);
+    }
+
+    .hamburger{
+      display:none;
+      width: 44px; height: 44px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.08) inset;
+      cursor:pointer;
+      position: relative;
+      transition: transform .35s var(--ease), box-shadow .35s var(--ease), background .35s var(--ease);
+    }
+    .hamburger:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.06);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.14) inset, 0 18px 55px rgba(0,0,0,.55);
+    }
+    .hamburger span{
+      position:absolute;
+      left: 12px;
+      right: 12px;
+      height: 2px;
+      background: linear-gradient(90deg, rgba(255,255,255,.9), rgba(182,140,255,.8));
+      border-radius: 999px;
+      box-shadow: 0 0 12px rgba(182,140,255,.25);
+      transition: transform .35s var(--ease), top .35s var(--ease), opacity .35s var(--ease);
+    }
+    .hamburger span:nth-child(1){ top: 15px; }
+    .hamburger span:nth-child(2){ top: 21px; opacity: .85; }
+    .hamburger span:nth-child(3){ top: 27px; }
+
+    /* Mobile menu */
+    .mobileMenu{
+      display:none;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: rgba(5,4,10,.72);
+      backdrop-filter: blur(16px);
+    }
+    .mobileMenu .wrap{
+      padding: 14px 0 18px;
+      display:grid;
+      gap: 10px;
+    }
+    .mobileMenu a{
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.08) inset;
+      color: rgba(245,244,255,.85);
+      font-weight: 680;
+      transition: transform .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
+    }
+    .mobileMenu a:hover{
+      transform: translateY(-1px);
+      background: rgba(255,255,255,.05);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.14) inset, 0 16px 60px rgba(0,0,0,.55);
+    }
+
+    /* -----------------------------
+       Hero
+    ------------------------------ */
+    .hero{
+      padding: 64px 0 40px;
+      position:relative;
+    }
+    .heroGrid{
+      display:grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 34px;
+      align-items:center;
+    }
+    .heroCard{
+      border-radius: var(--r20);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: var(--shadow0);
+      overflow:hidden;
+      position:relative;
+      min-height: 420px;
+    }
+    .heroCard::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(400px 250px at 30% 20%, rgba(182,140,255,.22), transparent 60%),
+        radial-gradient(350px 220px at 70% 75%, rgba(255,255,255,.08), transparent 60%),
+        linear-gradient(180deg, rgba(123,60,255,.08), transparent 55%);
+      opacity:.9;
+      pointer-events:none;
+      filter: blur(0px);
+    }
+    .heroCard::after{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:
+        radial-gradient(800px 420px at 50% 60%, rgba(0,0,0,.0), rgba(0,0,0,.55));
+      pointer-events:none;
+    }
+
+    .heroVisual{
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:flex-end;
+      justify-content:flex-end;
+      padding: 22px;
+    }
+
+    .orb{
+      width: 290px;
+      height: 290px;
+      border-radius: 999px;
+      background:
+        radial-gradient(80px 80px at 32% 30%, rgba(255,255,255,.85), transparent 58%),
+        radial-gradient(180px 180px at 55% 60%, rgba(182,140,255,.88), transparent 60%),
+        radial-gradient(220px 220px at 50% 50%, rgba(123,60,255,.35), transparent 65%),
+        radial-gradient(260px 260px at 50% 50%, rgba(255,255,255,.10), transparent 68%);
+      filter: saturate(1.05);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.10) inset,
+        0 0 60px rgba(182,140,255,.25),
+        0 0 140px rgba(123,60,255,.18),
+        0 40px 90px rgba(0,0,0,.6);
+      position:relative;
+      transform: translateZ(0);
+      animation: floaty 8.5s var(--ease2) infinite;
+    }
+    @keyframes floaty{
+      0%{ transform: translate3d(0,0,0) scale(1); }
+      50%{ transform: translate3d(-10px,-12px,0) scale(1.01); }
+      100%{ transform: translate3d(0,0,0) scale(1); }
+    }
+    .orb::after{
+      content:"";
+      position:absolute;
+      inset:-1px;
+      border-radius:inherit;
+      background:
+        conic-gradient(from 180deg,
+          rgba(255,255,255,.00),
+          rgba(255,255,255,.08),
+          rgba(182,140,255,.18),
+          rgba(255,255,255,.06),
+          rgba(255,255,255,.00));
+      filter: blur(0px);
+      opacity:.85;
+      mask: radial-gradient(circle at 50% 50%, transparent 60%, #000 66%);
+    }
+
+    .heroCopy{
+      padding: 6px 0;
+    }
+
+    .heroCtas{
+      margin-top: 18px;
+      display:flex;
+      gap: 12px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+
+    .metaRow{
+      margin-top: 22px;
+      display:grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 12px;
+    }
+    .meta{
+      border-radius: 16px;
+      padding: 14px 14px;
+      border: 1px solid rgba(255,255,255,.10);
+      background: rgba(255,255,255,.03);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.06) inset;
+    }
+    .meta strong{
+      display:block;
+      font-size: 16px;
+      letter-spacing: -0.02em;
+    }
+    .meta span{
+      display:block;
+      margin-top: 4px;
+      color: var(--muted2);
+      font-size: 13px;
+      line-height: 1.35;
+    }
+
+    /* -----------------------------
+       Sections
+    ------------------------------ */
+    section{
+      padding: 74px 0;
+    }
+    .sectionHead{
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .kicker{
+      color: rgba(245,244,255,.78);
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-size: 12px;
+      display:flex;
+      align-items:center;
+      gap: 10px;
+    }
+    .kicker::before{
+      content:"";
+      width: 18px;
+      height: 1px;
+      background: linear-gradient(90deg, rgba(182,140,255,.65), rgba(255,255,255,.0));
+      filter: drop-shadow(0 0 10px rgba(182,140,255,.35));
+    }
+
+    .cards{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+
+    .card{
+      grid-column: span 4;
+      border-radius: var(--r20);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: var(--shadow2);
+      padding: 18px 18px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .45s var(--ease2), box-shadow .45s var(--ease2), border-color .45s var(--ease2);
+    }
+    .card::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(420px 240px at 20% 10%, rgba(182,140,255,.18), transparent 58%);
+      opacity:.0;
+      transition: opacity .45s var(--ease2);
+      pointer-events:none;
+    }
+    .card:hover{
+      transform: translateY(-4px);
+      border-color: rgba(182,140,255,.18);
+      box-shadow: 0 0 40px rgba(182,140,255,.14), 0 24px 90px rgba(0,0,0,.62);
+    }
+    .card:hover::before{ opacity:.9; }
+
+    .icon{
+      width: 44px; height: 44px;
+      border-radius: 16px;
+      display:grid;
+      place-items:center;
+      background: rgba(255,255,255,.04);
+      border: 1px solid rgba(255,255,255,.10);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.10) inset, 0 16px 50px rgba(0,0,0,.45);
+      margin-bottom: 12px;
+      position:relative;
+    }
+    .icon svg{
+      width: 22px; height: 22px;
+      filter: drop-shadow(0 0 14px rgba(182,140,255,.25));
+      opacity: .95;
+    }
+
+    .card h3{
+      margin: 0 0 8px;
+      font-size: 18px;
+      font-weight: 780;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 18px rgba(182,140,255,.10);
+    }
+    .card p{ margin:0; color: var(--muted); line-height: 1.55; }
+
+    /* -----------------------------
+       Split Feature Section
+    ------------------------------ */
+    .split{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items:stretch;
+      margin-top: 18px;
+    }
+    .panel{
+      border-radius: var(--r20);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: var(--shadow1);
+      padding: 22px 22px;
+      position:relative;
+      overflow:hidden;
+    }
+    .panel::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(540px 280px at 20% 18%, rgba(182,140,255,.18), transparent 60%),
+        radial-gradient(520px 320px at 80% 70%, rgba(255,255,255,.06), transparent 62%);
+      opacity:.75;
+      pointer-events:none;
+    }
+    .panel ul{
+      list-style:none;
+      padding:0;
+      margin: 14px 0 0;
+      display:grid;
+      gap: 10px;
+    }
+    .panel li{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      color: rgba(245,244,255,.82);
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+      box-shadow: 0 0 0 1px rgba(182,140,255,.06) inset;
+    }
+    .check{
+      width: 18px; height: 18px;
+      border-radius: 6px;
+      background: linear-gradient(180deg, rgba(182,140,255,.26), rgba(255,255,255,.06));
+      border: 1px solid rgba(182,140,255,.22);
+      box-shadow: 0 0 18px rgba(182,140,255,.18);
+      margin-top: 2px;
+      flex: 0 0 auto;
+      position:relative;
+    }
+    .check::after{
+      content:"";
+      position:absolute;
+      inset: 4px 5px 5px 4px;
+      border-right: 2px solid rgba(255,255,255,.9);
+      border-bottom: 2px solid rgba(255,255,255,.9);
+      transform: rotate(40deg);
+      opacity:.8;
+    }
+
+    /* -----------------------------
+       Pricing
+    ------------------------------ */
+    .pricing{
+      display:grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+      margin-top: 18px;
+    }
+    .priceCard{
+      grid-column: span 4;
+      border-radius: var(--r20);
+      border: 1px solid rgba(255,255,255,.10);
+      background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02));
+      box-shadow: var(--shadow1);
+      padding: 20px 18px;
+      position:relative;
+      overflow:hidden;
+      transition: transform .45s var(--ease2), box-shadow .45s var(--ease2), border-color .45s var(--ease2);
+    }
+    .priceCard::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background: radial-gradient(520px 300px at 30% 15%, rgba(182,140,255,.22), transparent 60%);
+      opacity:.0;
+      transition: opacity .45s var(--ease2);
+      pointer-events:none;
+    }
+    .priceCard:hover{
+      transform: translateY(-4px);
+      border-color: rgba(182,140,255,.20);
+      box-shadow: 0 0 50px rgba(182,140,255,.14), 0 30px 100px rgba(0,0,0,.64);
+    }
+    .priceCard:hover::before{ opacity:.9; }
+
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(182,140,255,.22);
+      background: rgba(182,140,255,.10);
+      color: rgba(255,255,255,.92);
+      font-weight: 720;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      font-size: 11px;
+      box-shadow: 0 0 24px rgba(182,140,255,.14);
+    }
+    .priceTop{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+    .priceCard h3{
+      margin: 10px 0 6px;
+      font-size: 20px;
+      font-weight: 820;
+      letter-spacing: -0.02em;
+      text-shadow: 0 0 18px rgba(182,140,255,.10);
+    }
+    .price{
+      margin-top: 10px;
+      display:flex;
+      align-items:baseline;
+      gap: 10px;
+    }
+    .price strong{
+      font-size: 36px;
+      letter-spacing: -0.04em;
+    }
+    .price span{
+      color: var(--muted2);
+      font-weight: 650;
+    }
+    .priceList{
+      margin-top: 14px;
+      display:grid;
+      gap: 10px;
+    }
+    .priceList div{
+      display:flex;
+      gap: 10px;
+      align-items:flex-start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid rgba(255,255,255,.08);
+    }
+
+    /* Featured pricing */
+    .featured{
+      border-color: rgba(182,140,255,.26);
+      background: linear-gradient(180deg, rgba(182,140,255,.12), rgba(255,255,255,.02));
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.06) inset,
+        0 0 60px rgba(182,140,255,.14),
+        0 26px 90px rgba(0,0,0,.62);
+    }
+    .featured::before{ opacity:.85; }
+    .featured:hover{ box-shadow: 0 0 70px rgba(182,140,255,.18), 0 34px 110px rgba(0,0,0,.68); }
+
+    /* -----------------------------
+       Footer
+    ------------------------------ */
+    footer{
+      padding: 52px 0 40px;
+      border-top: 1px solid rgba(255,255,255,.08);
+      background: linear-gradient(180deg, rgba(255,255,255,.02), rgba(0,0,0,.0));
+    }
+    .footerGrid{
+      display:grid;
+      grid-template-columns: 1.2fr .8fr .8fr;
+      gap: 16px;
+      align-items:start;
+    }
+    .footerGrid a{
+      color: rgba(245,244,255,.78);
+      padding: 8px 0;
+      display:inline-block;
+      transition: color .35s var(--ease);
+    }
+    .footerGrid a:hover{ color: rgba(255,255,255,.95); }
+    .fine{
+      margin-top: 20px;
+      color: var(--muted2);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    /* -----------------------------
+       Reveal Animations (subtle)
+    ------------------------------ */
+    .reveal{
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity .8s var(--ease2), transform .8s var(--ease2);
+      will-change: opacity, transform;
+    }
+    .reveal.is-in{
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* -----------------------------
+       Responsive
+    ------------------------------ */
+    @media (max-width: 980px){
+      .heroGrid{ grid-template-columns: 1fr; }
+      .heroCard{ min-height: 380px; }
+      .metaRow{ grid-template-columns: 1fr; }
+      .cards .card{ grid-column: span 6; }
+      .pricing .priceCard{ grid-column: span 6; }
+      .footerGrid{ grid-template-columns: 1fr; }
+      .navLinks{ display:none; }
+      .navCtas .btn{ display:none; }
+      .hamburger{ display:inline-block; }
+      .mobileMenu.is-open{ display:block; }
+    }
+    @media (max-width: 640px){
+      section{ padding: 60px 0; }
+      .cards .card{ grid-column: span 12; }
+      .pricing .priceCard{ grid-column: span 12; }
+      .hero{ padding: 50px 0 34px; }
+      .orb{ width: 240px; height: 240px; }
+      .btn{ width: 100%; justify-content:center; }
+      .heroCtas{ gap: 10px; }
+    }
+  </style>
+</head>
+
+<body>
+  
+  <header class="nav">
+    <div class="wrap navInner">
+      <a class="brand" href="#top" aria-label="Nebula Forge Home">
+        <div class="logo" aria-hidden="true"></div>
+        <div class="brandName">
+          <strong>Nebula Forge</strong>
+          <span>Premium Performance Club</span>
+        </div>
+      </a>
+
+      <nav class="navLinks" aria-label="Primary navigation">
+        <a href="#experience">Experience</a>
+        <a href="#training">Training</a>
+        <a href="#membership">Membership</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="navCtas">
+        <a class="btn" href="#membership">View Plans</a>
+        <a class="btn btnPrimary" href="#contact">Book a Tour</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobileMenu" id="mobileMenu" role="region" aria-label="Mobile menu">
+      <div class="wrap">
+        <a href="#experience" class="mobileLink">Experience</a>
+        <a href="#training" class="mobileLink">Training</a>
+        <a href="testimonials.html" class="Testimonials">Testimonials</a>
+        <a href="#membership" class="mobileLink">Membership</a>
+        <a href="#contact" class="mobileLink">Contact</a>
+        <a href="#contact" class="btn btnPrimary" style="margin-top:6px;">Book a Tour</a>
+      </div>
+    </div>
+  </header>
+
+  
+  <main id="top" class="hero">
+    <div class="wrap heroGrid">
+      <div class="heroCopy reveal">
+        <div class="pill">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Elevated Training. Engineered Results.</span>
+        </div>
+
+        <h1 class="h1">
+          A premium gym for those who train like
+          <span class="highlight">tomorrow matters</span>.
+        </h1>
+
+        <p class="sub">
+          Nebula Forge blends elite coaching, precision programming, and a tech-inspired space designed for focus.
+          Dark, quiet, and confident — with just enough glow to feel electric.
+        </p>
+
+        <div class="heroCtas">
+          <a class="btn btnPrimary" href="#membership">Explore Membership</a>
+          <a class="btn" href="#experience">See the Experience</a>
+          <a class="btn" href="testimonials.html">Testimonials</a>
+        </div>
+
+        <div class="metaRow">
+          <div class="meta reveal">
+            <strong>Coach-led training</strong>
+            <span>Small groups + 1:1. Programs built around real data and consistency.</span>
+          </div>
+          <div class="meta reveal">
+            <strong>Recovery built-in</strong>
+            <span>Mobility, breathwork, and smarter intensity — performance without burnout.</span>
+          </div>
+          <div class="meta reveal">
+            <strong>Tech-forward vibe</strong>
+            <span>Low distraction lighting, premium spacing, and a calm, futuristic aesthetic.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="heroCard reveal" aria-label="Decorative visual panel">
+        <div class="heroVisual" aria-hidden="true">
+          <div class="orb"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="wrap">
+    <div class="glowLine" aria-hidden="true"></div>
+  </div>
+
+  
+  <section id="experience">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <div class="kicker">The Experience</div>
+          <h2 class="h2 reveal">Designed like a high-end studio. Built like a performance lab.</h2>
+          <p class="sub reveal">
+            Everything is intentional: lighting, flow, spacing, and sound. The environment stays minimal — your training stays maximal.
+          </p>
+        </div>
+      </div>
+
+      <div class="cards">
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M4 14c3-7 13-7 16 0" stroke="white" stroke-opacity=".9" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M7 14c2-4 8-4 10 0" stroke="white" stroke-opacity=".7" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M10 14c1-2 3-2 4 0" stroke="white" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 14v6" stroke="white" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Focused Atmosphere</h3>
+          <p>Deep blacks, subtle gradients, and calm glow accents — engineered to eliminate distractions.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M7 7h10M7 12h10M7 17h10" stroke="white" stroke-opacity=".85" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M4 6v12" stroke="white" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M20 6v12" stroke="white" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Structured Programming</h3>
+          <p>Periodized blocks, clear progression, and measurable wins — strength, conditioning, and athletic output.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <path d="M12 2v5" stroke="white" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M12 17v5" stroke="white" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M4 12h5" stroke="white" stroke-opacity=".8" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M15 12h5" stroke="white" stroke-opacity=".45" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M7 7l3 3M17 17l-3-3" stroke="white" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M17 7l-3 3M7 17l3-3" stroke="white" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3>Precision Coaching</h3>
+          <p>Form, intent, and load management — the details that separate good training from elite outcomes.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="training">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <div class="kicker">Training</div>
+          <h2 class="h2 reveal">A system that scales with you — from rebuild to peak.</h2>
+          <p class="sub reveal">
+            Train with confidence. We blend strength fundamentals with athletic finishing — and keep recovery non-negotiable.
+          </p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="panel reveal">
+          <h3 style="margin:0 0 8px; font-size:20px; font-weight:820; letter-spacing:-0.02em; text-shadow:0 0 18px rgba(182,140,255,.10);">
+            The Forge Method
+          </h3>
+          <p class="p">
+            Weekly cycles are built around strength, movement quality, and conditioning density — delivered with a calm, premium pace.
+          </p>
+          <ul>
+            <li><span class="check" aria-hidden="true"></span><span><strong>Strength</strong> — compound lifts + accessory work, progressed intelligently.</span></li>
+            <li><span class="check" aria-hidden="true"></span><span><strong>Power</strong> — jumps, throws, and speed patterns when you’re ready.</span></li>
+            <li><span class="check" aria-hidden="true"></span><span><strong>Conditioning</strong> — intervals and tempo work that won’t wreck your week.</span></li>
+            <li><span class="check" aria-hidden="true"></span><span><strong>Recovery</strong> — mobility, breathwork, and soft tissue time built in.</span></li>
+          </ul>
+        </div>
+
+        <div class="panel reveal">
+          <h3 style="margin:0 0 8px; font-size:20px; font-weight:820; letter-spacing:-0.02em; text-shadow:0 0 18px rgba(182,140,255,.10);">
+            Premium Space, Minimal Noise
+          </h3>
+          <p class="p">
+            Our studio stays intentionally quiet: smooth lighting, clean layout, and enough glow to feel futuristic — without feeling flashy.
+          </p>
+          <ul>
+            <li><span class="check" aria-hidden="true"></span><span><strong>Low-distraction lighting</strong> tuned for focus.</span></li>
+            <li><span class="check" aria-hidden="true"></span><span><strong>Modern equipment mix</strong> for strength + athletic training.</span></li>
+            <li><span class="check" aria-hidden="true"></span><span><strong>Breathing room</strong> — spacing that feels premium, not crowded.</span></li>
+            <li><span class="check" aria-hidden="true"></span><span><strong>Clean soundtrack</strong> — energy without chaos.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="membership">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <div class="kicker">Membership</div>
+          <h2 class="h2 reveal">Choose your intensity level — keep the experience premium.</h2>
+          <p class="sub reveal">
+            Flexible plans built for consistency. Upgrade any time. Cancel when life shifts.
+          </p>
+        </div>
+        <div class="pill reveal" title="Fictional pricing">
+          <span class="dot" aria-hidden="true"></span>
+          <span>Fictional plans • USD</span>
+        </div>
+      </div>
+
+      <div class="pricing">
+        <article class="priceCard reveal">
+          <div class="priceTop">
+            <div class="badge">Core</div>
+            <div style="color:rgba(245,244,255,.55); font-weight:700; font-size:12px; letter-spacing:.12em; text-transform:uppercase;">Starter</div>
+          </div>
+          <h3>Foundation</h3>
+          <p class="p">Perfect for building momentum with structure and coaching support.</p>
+          <div class="price">
+            <strong>$99</strong><span>/mo</span>
+          </div>
+          <div class="priceList">
+            <div><span class="check" aria-hidden="true"></span><span>8 coached sessions / month</span></div>
+            <div><span class="check" aria-hidden="true"></span><span>Movement + strength assessment</span></div>
+            <div><span class="check" aria-hidden="true"></span><span>Recovery protocol library</span></div>
+          </div>
+          <div style="margin-top:14px;">
+            <a class="btn" href="#contact">Get Started</a>
+          </div>
+        </article>
+
+        <article class="priceCard featured reveal">
+          <div class="priceTop">
+            <div class="badge">Most Popular</div>
+            <div style="color:rgba(245,244,255,.55); font-weight:700; font-size:12px; letter-spacing:.12em; text-transform:uppercase;">Balanced</div>
+          </div>
+          <h3>Performance</h3>
+          <p class="p">Your weekly rhythm: strength, conditioning, and recovery — dialed in.</p>
+          <div class="price">
+            <strong>$159</strong><span>/mo</span>
+          </div>
+          <div class="priceList">
+            <div><span class="check" aria-hidden="true"></span><span>Unlimited coached sessions</span></div>
+            <div><span class="check" aria-hidden="true"></span><span>Monthly progress review</span></div>
+            <div><span class="check" aria-hidden="true"></span><span>Priority booking + events</span></div>
+          </div>
+          <div style="margin-top:14px;">
+            <a class="btn btnPrimary" href="#contact">Book a Tour</a>
+          </div>
+        </article>
+
+        <article class="priceCard reveal">
+          <div class="priceTop">
+            <div class="badge">Elite</div>
+            <div style="color:rgba(245,244,255,.55); font-weight:700; font-size:12px; letter-spacing:.12em; text-transform:uppercase;">1:1</div>
+          </div>
+          <h3>Private</h3>
+          <p class="p">For maximum precision — coaching, programming, and accountability.</p>
+          <div class="price">
+            <strong>$299</strong><span>/mo</span>
+          </div>
+          <div class="priceList">
+            <div><span class="check" aria-hidden="true"></span><span>4 private sessions / month</span></div>
+            <div><span class="check" aria-hidden="true"></span><span>Custom program updates weekly</span></div>
+            <div><span class="check" aria-hidden="true"></span><span>Recovery & lifestyle support</span></div>
+          </div>
+          <div style="margin-top:14px;">
+            <a class="btn" href="#contact">Talk to Us</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  
+  <section id="contact">
+    <div class="wrap">
+      <div class="sectionHead">
+        <div>
+          <div class="kicker">Contact</div>
+          <h2 class="h2 reveal">Step inside. Feel the difference.</h2>
+          <p class="sub reveal">
+            Tell us your goals — we’ll recommend the cleanest path forward. This is a fictional brand, but the vibe is real.
+          </p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="panel reveal">
+          <h3 style="margin:0 0 8px; font-size:20px; font-weight:820; letter-spacing:-0.02em; text-shadow:0 0 18px rgba(182,140,255,.10);">
+            Book a Tour
+          </h3>
+          <p class="p" style="margin-bottom:14px;">Leave a message — we’ll follow up with available times.</p>
+
+          <form id="tourForm" style="display:grid; gap: 12px;">
+            <div style="display:grid; gap: 8px;">
+              <label style="color:rgba(245,244,255,.78); font-weight:650; font-size:13px;">Name</label>
+              <input required name="name" placeholder="Your name"
+                style="padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03); color:rgba(255,255,255,.92); outline:none; box-shadow:0 0 0 1px rgba(182,140,255,.06) inset;" />
+            </div>
+
+            <div style="display:grid; gap: 8px;">
+              <label style="color:rgba(245,244,255,.78); font-weight:650; font-size:13px;">Email</label>
+              <input required type="email" name="email" placeholder="you@domain.com"
+                style="padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03); color:rgba(255,255,255,.92); outline:none; box-shadow:0 0 0 1px rgba(182,140,255,.06) inset;" />
+            </div>
+
+            <div style="display:grid; gap: 8px;">
+              <label style="color:rgba(245,244,255,.78); font-weight:650; font-size:13px;">Goal</label>
+              <input name="goal" placeholder="Strength, conditioning, body comp, performance…"
+                style="padding:12px 12px; border-radius:14px; border:1px solid rgba(255,255,255,.10); background:rgba(255,255,255,.03); color:rgba(255,255,255,.92); outline:none; box-shadow:0 0 0 1px rgba(182,140,255,.06) inset;" />
+            </div>
+
+            <button class="btn btnPrimary" type="submit">Send Request</button>
+
+            <div id="formNote" style="display:none; padding:12px 12px; border-radius:14px; border:1px solid rgba(182,140,255,.22); background:rgba(182,140,255,.10); color:rgba(255,255,255,.9); box-shadow:0 0 24px rgba(182,140,255,.14);">
+              Nice! We are going to email you soon
+            </div>
+          </form>
+        </div>
+
+        <div class="panel reveal">
+          <h3 style="margin:0 0 8px; font-size:20px; font-weight:820; letter-spacing:-0.02em; text-shadow:0 0 18px rgba(182,140,255,.10);">
+            Club Details
+          </h3>
+          <p class="p">A clean, premium layout you can easily swap for real locations and hours.</p>
+
+          <div style="margin-top:14px; display:grid; gap: 12px;">
+            <div style="padding:12px 12px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);">
+              <div style="color:rgba(245,244,255,.85); font-weight:760;">Hours</div>
+              <div style="color:rgba(245,244,255,.62); margin-top:6px; line-height:1.55;">
+                Mon–Fri: 6:00–21:00<br/>
+                Sat: 8:00–18:00<br/>
+                Sun: Recovery Sessions
+              </div>
+            </div>
+
+            <div style="padding:12px 12px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);">
+              <div style="color:rgba(245,244,255,.85); font-weight:760;">Location</div>
+              <div style="color:rgba(245,244,255,.62); margin-top:6px; line-height:1.55;">
+                Downtown District (Fictional)<br/>
+                Neon Avenue, Suite 7
+              </div>
+            </div>
+
+            <div style="padding:12px 12px; border-radius:14px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08);">
+              <div style="color:rgba(245,244,255,.85); font-weight:760;">Email</div>
+              <div style="color:rgba(245,244,255,.62); margin-top:6px; line-height:1.55;">
+                hello@nebulaforge.example
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a class="btn" href="#membership">Compare Plans</a>
+            <a class="btn" href="#top">Back to Top</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <footer>
+    <div class="wrap footerGrid">
+      <div>
+        <div class="brand" style="min-width:auto;">
+          <div class="logo" aria-hidden="true"></div>
+          <div class="brandName">
+            <strong>Nebula Forge</strong>
+            <span>Premium Performance Club</span>
+          </div>
+        </div>
+        <p class="fine">
+          Fictional brand concept website. Built with a dark, high-end aesthetic: subtle gradients, purple/white glow accents,
+          and smooth premium motion.
+        </p>
+      </div>
+
+      <div>
+        <div style="font-weight:800; letter-spacing:-0.02em; margin-bottom:8px;">Explore</div>
+        <a href="#experience">Experience</a><br/>
+        <a href="#training">Training</a><br/>
+        <a href="#membership">Membership</a><br/>
+        <a href="#contact">Contact</a>
+      </div>
+
+      <div>
+        <div style="font-weight:800; letter-spacing:-0.02em; margin-bottom:8px;">Social</div>
+        <a href="#top" aria-label="Instagram (demo link)">Instagram</a><br/>
+        <a href="#top" aria-label="YouTube (demo link)">YouTube</a><br/>
+        <a href="#top" aria-label="X (demo link)">X</a>
+      </div>
+    </div>
+    <div class="wrap fine" style="margin-top:18px;">
+      © <span id="year"></span> Nebula Forge. Crafted with restraint: smooth, premium, and confident.
+    </div>
+  </footer>
+
+  <script>
+    // -----------------------------
+    // Mobile menu toggle
+    // -----------------------------
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const mobileLinks = Array.from(document.querySelectorAll('.mobileLink'));
+
+    function setMenu(open){
+      mobileMenu.classList.toggle('is-open', open);
+      hamburger.setAttribute('aria-expanded', String(open));
+      hamburger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      // Animate hamburger lines into an "X"
+      const lines = hamburger.querySelectorAll('span');
+      if(open){
+        lines[0].style.top = '21px';
+        lines[2].style.top = '21px';
+        lines[1].style.opacity = '0';
+        lines[0].style.transform = 'rotate(45deg)';
+        lines[2].style.transform = 'rotate(-45deg)';
+      }else{
+        lines[0].style.top = '15px';
+        lines[2].style.top = '27px';
+        lines[1].style.opacity = '.85';
+        lines[0].style.transform = 'rotate(0deg)';
+        lines[2].style.transform = 'rotate(0deg)';
+      }
+    }
+
+    hamburger.addEventListener('click', () => {
+      const open = !mobileMenu.classList.contains('is-open');
+      setMenu(open);
+    });
+
+    mobileLinks.forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+    // Close on Escape
+    window.addEventListener('keydown', (e) => {
+      if(e.key === 'Escape') setMenu(false);
+    });
+
+    // -----------------------------
+    // Subtle reveal on scroll (premium, not excessive)
+    // -----------------------------
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function revealNow(el){
+      el.classList.add('is-in');
+    }
+
+    if(prefersReduced){
+      document.querySelectorAll('.reveal').forEach(revealNow);
+    } else {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if(entry.isIntersecting){
+            revealNow(entry.target);
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+
+      document.querySelectorAll('.reveal').forEach((el, idx) => {
+        // Gentle stagger via transition delay (kept subtle)
+        el.style.transitionDelay = Math.min(idx * 45, 220) + 'ms';
+        io.observe(el);
+      });
+    }
+
+    // -----------------------------
+    // Demo form interaction (no backend)
+    // -----------------------------
+    const form = document.getElementById('tourForm');
+    const note = document.getElementById('formNote');
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      note.style.display = 'block';
+      // subtle reset after a moment
+      setTimeout(() => {
+        form.reset();
+      }, 700);
+    });
+
+    // Footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
